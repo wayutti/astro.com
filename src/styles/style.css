@@ -13,12 +13,14 @@ body {
     width: 77%;
     box-shadow: 5px 5px 10px #b2b2b2;
     border-radius: 10px;
+    margin-left: 9%;
 }
 
 .header {
     padding: 1px 5px;
     margin: 1px;
     font-size: 24px;
+    text-align: center;
 }
 
 .footer {
@@ -95,3 +97,4 @@ a:active {
 .tiisaku {
     font-size: 14px;
 }
+
