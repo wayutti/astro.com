@@ -8,8 +8,7 @@ const entries = (await getCollection("pages"))
 
 const articles = entries.map((entry) => {
   const slug = entry.id.replace(/\/index$/, "");
-  const text = entry.body
-    .replace(/^---[\s\S]*?---/, "")
+  const text = (entry.body ?? "")    .replace(/^---[\s\S]*?---/, "")
     .replace(/!\[([^\]]*)\]\([^)]+\)/g, "$1")
     .replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")
     .replace(/<[^>]*>/g, "")
