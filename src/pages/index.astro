@@ -1,0 +1,101 @@
+
+---
+import { getCollection } from "astro:content";
+import Layout from "../layouts/Layout.astro";
+
+const entries = (await getCollection("pages"))
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+
+const articles = entries.map((entry) => {
+  const slug = entry.id.replace(/\/index$/, "");
+  const text = entry.body
+    .replace(/^---[\s\S]*?---/, "")
+    .replace(/!\[([^\]]*)\]\([^)]+\)/g, "$1")
+    .replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")
+    .replace(/<[^>]*>/g, "")
+    .replace(/[#>*_~`]/g, "")
+    .replace(/\s+/g, " ")
+    .trim();
+
+  const description =
+    text.length > 120 ? text.slice(0, 120) + "…" : text;
+
+  return {
+    title: entry.data.title,
+    date: entry.data.date,
+    url: `/${slug}/`,
+    description,
+  };
+});
+---
+
+<Layout>
+  <p>最新の記事</p>
+
+  {articles.length > 0 ? (
+    <div class="article-list">
+      {articles.map((article) => (
+        <div class="article-item">
+          <p class="article-date">
+            {article.date.toLocaleDateString("ja-JP")}
+          </p>
+
+          <p>
+            <a href={article.url}>{article.title}</a>
+          </p>
+
+          <p class="article-description">
+            {article.description}
+          </p>
+
+          <p class="article-link">
+            <a href={article.url}>続きを読む →</a>
+          </p>
+        </div>
+      ))}
+    </div>
+  ) : (
+    <p>まだ記事がありません。</p>
+  )}
+</Layout>
+
+<style>
+  .article-card {
+    padding: 15px 5px 20px;
+    border-bottom: 1px solid #ddd;
+  }
+
+  .article-date {
+    color: #777;
+    font-size: 14px;
+    margin-bottom: 5px;
+  }
+
+  .article-card h2 {
+    margin-top: 5px;
+  }
+
+  .article-description {
+    line-height: 1.8;
+  }
+
+  .read-more {
+    font-size: 15px;
+  }
+
+  .article-title {
+    font-size: 20px;
+    font-weight: normal;
+    margin: 8px 0;
+}
+
+.article-title a {
+    color: #000;
+    text-decoration: none;
+}
+
+.article-title a:hover {
+    color: #1D79DE;
+    text-decoration: underline;
+}
+</style>
