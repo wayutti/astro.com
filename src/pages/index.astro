@@ -40,7 +40,7 @@ const articles = entries.map((entry) => {
             {article.date.toLocaleDateString("ja-JP")}
           </p>
 
-          <p>
+          <p class="article-title">
             <a href={article.url}>{article.title}</a>
           </p>
 
@@ -91,11 +91,11 @@ const articles = entries.map((entry) => {
 
 .article-title a {
     color: #000;
-    text-decoration: none;
+    text-decoration: underline;
 }
 
 .article-title a:hover {
-    color: #1D79DE;
-    text-decoration: underline;
+    text-decoration: none;
 }
+
 </style>
