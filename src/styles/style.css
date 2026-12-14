@@ -1,26 +1,19 @@
 body {
-    /* background-image: url(wall3.png); */
-    background-color: #E3F5FF;
     margin: 0;
     font-family: Meiryo, system-ui;
     font-size: 20px;
 }
 
 .content {
-    background-color: #ffffff;
     padding: 10px 30px;
     margin: 16px;
-    width: 77%;
-    box-shadow: 5px 5px 10px #b2b2b2;
-    border-radius: 10px;
-    margin-left: 9%;
+    width: 55%;
+    margin-left: 20%;
 }
 
 .header {
-    padding: 1px 5px;
-    margin: 1px;
-    font-size: 24px;
-    text-align: center;
+    background-color: #41A1E8;
+    padding: 1px 40px;
 }
 
 .footer {
@@ -35,14 +28,14 @@ body {
 }
 
 .header-text {
-    font-size: 24px;
     color: #000000 !important;
     text-decoration: none !important;
     margin-left: 20px;
 }
 
 h1 {
-    font-size: 30px;
+    font-size: 36px;
+    font-weight: 100;
     border-bottom: 1px solid #000;
 }
 
@@ -98,3 +91,9 @@ a:active {
     font-size: 14px;
 }
 
+.footer {
+    background-color: #efefef;
+    text-align: center;
+    padding: 25px 15px;
+    font-size: 14px;
+}
