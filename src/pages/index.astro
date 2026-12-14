@@ -59,42 +59,65 @@ const articles = entries.map((entry) => {
 </Layout>
 
 <style>
-  .article-card {
-    padding: 15px 5px 20px;
-    border-bottom: 1px solid #ddd;
-  }
-
-  .article-date {
-    color: #777;
-    font-size: 14px;
-    margin-bottom: 5px;
-  }
-
-  .article-card h2 {
-    margin-top: 5px;
-  }
-
-  .article-description {
-    line-height: 1.8;
-  }
-
-  .read-more {
-    font-size: 15px;
-  }
-
-  .article-title {
-    font-size: 20px;
-    font-weight: normal;
-    margin: 8px 0;
+.article-list {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    margin: 25px 0;
 }
 
-.article-title a {
-    color: #000;
+.article-item {
+    background-color: #222222;
+    border: 1px solid #444444;
+    border-radius: 8px;
+    padding: 20px 24px;
+    box-shadow: 2px 3px 7px #00000030;
+    transition: box-shadow 0.2s, transform 0.2s;
+}
+
+.article-item:hover {
+    box-shadow: 3px 5px 12px #00000050;
+    transform: translateY(-2px);
+}
+
+.article-date {
+    color: #ffffff;
+    font-size: 14px;
+    margin: 0 0 10px;
+}
+
+.article-title {
+    font-size: 22px;
+    font-weight: normal;
+    margin: 8px 0 12px;
+}
+
+.article-title a,
+.article-title a:visited,
+.article-title a:hover,
+.article-title a:active {
+    color: #ffffff;
+    text-decoration: none;
+}
+
+.article-description {
+    font-size: 16px;
+    line-height: 1.8;
+    color: #ffffff;
+}
+
+.article-link {
+    font-size: 15px;
+    margin-bottom: 0;
+}
+
+.article-link a,
+.article-link a:visited,
+.article-link a:hover,
+.article-link a:active {
+    color: #ffffff;
     text-decoration: underline;
 }
 
-.article-title a:hover {
-    text-decoration: none;
-}
 
 </style>
