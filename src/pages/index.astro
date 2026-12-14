@@ -22,7 +22,7 @@ const articles = entries.map((entry) => {
   return {
     title: entry.data.title,
     date: entry.data.date,
-    url: `${import.meta.env.BASE_URL}${slug}/`,
+    url: `${import.meta.env.BASE_URL.replace(/\/$/, "")}/${slug}/`,    
     description,
   };
 });
