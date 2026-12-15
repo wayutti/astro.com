@@ -22,5 +22,19 @@ const { Content } = await render(entry);
 
 <Layout title={entry.data.title}>
   <h1>{entry.data.title}</h1>
+
+  <p class="date">
+    {entry.data.date.toLocaleDateString("ja-JP")}
+  </p>
+
   <Content />
 </Layout>
+
+<style>
+  .date {
+    font-size: 14px;
+    color: #000;
+    margin-top: -10px;
+    margin-bottom: 25px;
+  }
+</style>
