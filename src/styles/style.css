@@ -15,9 +15,11 @@ body {
 }
 
 .footer {
-    padding: 20px 15px;
+    background-color: #efefef;
     text-align: center;
-    margin: 1px;
+    border-top: 2px solid #DBDBDB;
+    padding: 1px 15px;
+    font-size: 14px;
 }
 
 .sidebar {
