@@ -97,3 +97,8 @@ a:active {
     padding: 25px 15px;
     font-size: 14px;
 }
+
+img {
+    width: 60%;
+    height: auto;
+}
